@@ -1,0 +1,26 @@
+{
+  "name": "top-one-properties",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Top One Properties — Production-quality real estate platform (Next.js + NestJS + PostgreSQL/Prisma)",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @top-one/api dev",
+    "dev:web": "pnpm --filter @top-one/web dev",
+    "build": "pnpm --filter @top-one/shared build && pnpm --filter @top-one/api build && pnpm --filter @top-one/web build",
+    "build:shared": "pnpm --filter @top-one/shared build",
+    "build:api": "pnpm --filter @top-one/api build",
+    "build:web": "pnpm --filter @top-one/web build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "prisma:generate": "pnpm --filter @top-one/api prisma:generate",
+    "prisma:migrate": "pnpm --filter @top-one/api prisma:migrate",
+    "prisma:seed": "pnpm --filter @top-one/api prisma:seed",
+    "db:backup": "./scripts/backup-db.sh"
+  }
+}
+
